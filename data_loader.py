@@ -11,5 +11,5 @@ transform = transforms.Compose([
 
 def data_loader(path, batch_size=32, shuffle=True):
     dataset = ImageFolder(root=path, transform=transform)
-    datalaoder = DataLoader(dataset, batch_size=batch_size, shuffle=shuffle)
-    return datalaoder
+    dataloader = DataLoader(dataset, batch_size=batch_size, shuffle=shuffle)
+    return dataloader
