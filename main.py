@@ -18,7 +18,7 @@ if __name__ == '__main__':
         print("MPS is not available.")
 
     criterion = nn.CrossEntropyLoss()
-    optimizer = optim.SGD(momentum=.9, params=model.parameters(), lr=.1)
+    optimizer = optim.SGD(momentum=momentum, params=model.parameters(), lr=learning_rate)
     batch_size = 32
 
     train_dataloader, test_dataloader, val_dataloader = data_loader(
