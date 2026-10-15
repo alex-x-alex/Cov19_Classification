@@ -23,3 +23,4 @@ def train(model, data_loader, optimizer, criterion, epoch, device):
             running_loss = 0.0
 
         train_loss.append(running_loss / len(data_loader))
+    return model

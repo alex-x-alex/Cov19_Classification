@@ -12,6 +12,9 @@ archive/
 # PyCharm
 .idea/
 
+# Model weights
+model_weights/
+
 # Distribution / packaging
 .Python
 build/

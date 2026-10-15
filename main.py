@@ -7,6 +7,8 @@ import torch
 
 if __name__ == '__main__':
     model = ResNet34()
+    momentum = .9
+    learning_rate = .1
 
     if torch.backends.mps.is_available():
         device = torch.device("mps")
@@ -16,11 +18,13 @@ if __name__ == '__main__':
         print("MPS is not available.")
 
     criterion = nn.CrossEntropyLoss()
-    optimizer = optim.SGD(momentum=.9, params=model.parameters(), lr=0.1)
-    batch_size = 256
+    optimizer = optim.SGD(momentum=.9, params=model.parameters(), lr=.1)
+    batch_size = 32
 
     train_dataloader, test_dataloader, val_dataloader = data_loader(
         path="xxx",
         batch_size=batch_size)
 
-    m = train(model=model, data_loader=train_dataloader, criterion=criterion, optimizer=optimizer, epoch=20, device=device)
+    model_trained = train(model=model, data_loader=train_dataloader, criterion=criterion, optimizer=optimizer, epoch=1, device=device)
+
+    torch.save(obj=model_trained.state_dict(), f=f"./model_weights/rn34_{learning_rate}_{momentum}.pth")
