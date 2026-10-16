@@ -2,7 +2,6 @@ import torch
 
 
 def train(model, data_loader, optimizer, criterion, epoch, device):
-
     train_loss = []
     for epoch in range(epoch):
         running_loss = 0.0
@@ -23,4 +22,4 @@ def train(model, data_loader, optimizer, criterion, epoch, device):
             running_loss = 0.0
 
         train_loss.append(running_loss / len(data_loader))
-    return model
+    return model, train_loss
