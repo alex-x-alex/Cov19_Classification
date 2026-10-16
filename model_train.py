@@ -1,9 +1,9 @@
 import torch
 
 
-def train(model, data_loader, optimizer, criterion, epoch, device):
+def train(model, data_loader, optimizer, criterion, epochs, device):
     train_loss = []
-    for epoch in range(epoch):
+    for epoch in range(epochs):
         running_loss = 0.0
         for i, (img, label) in enumerate(data_loader, 0):
             img = img.to(device)
@@ -16,10 +16,10 @@ def train(model, data_loader, optimizer, criterion, epoch, device):
 
             running_loss += loss.item()
 
-            if i % 10 == 0:
-                print(f"Epoch {epoch + 1}, Batch {i + 1}, Loss: {running_loss / 100}")
+            if (i + 1) % 10 == 0:
+                print(f"Epoch {epoch + 1}, Batch {i + 1}, Batch-Loss: {loss.item()}")
 
-            running_loss = 0.0
-
-        train_loss.append(running_loss / len(data_loader))
+        epoch_loss = running_loss / len(data_loader)
+        print(f"-- Epoch {epoch + 1}, Epoch-Loss: {epoch_loss} --")
+        train_loss.append(epoch_loss)
     return model, train_loss

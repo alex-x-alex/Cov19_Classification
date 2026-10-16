@@ -30,8 +30,8 @@ if __name__ == '__main__':
         path="xxx",
         batch_size=batch_size)
 
-    model_trained, losses = train(model=model, data_loader=test_dataloader, criterion=criterion, optimizer=optimizer,
-                                  epoch=epochs, device=device)
+    model_trained, losses = train(model=model, data_loader=train_dataloader, criterion=criterion, optimizer=optimizer,
+                                  epochs=epochs, device=device)
 
     # Save
     os.makedirs(name=os.path.dirname(model_losses_path), exist_ok=True)
