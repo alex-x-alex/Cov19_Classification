@@ -5,6 +5,7 @@ def train(model, data_loader, optimizer, criterion, epochs, device):
     train_loss = []
     for epoch in range(epochs):
         running_loss = 0.0
+        model.train()
         for i, (img, label) in enumerate(data_loader, 0):
             img = img.to(device)
             label = label.to(device)
