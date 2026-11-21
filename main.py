@@ -10,8 +10,8 @@ if __name__ == '__main__':
     model = ResNet34()
     momentum = .9
     learning_rate = .1
-    epochs = 10
-    model_name = f"rn34_{learning_rate}_{momentum}"
+    epochs = 5
+    model_name = f"rn34_{learning_rate}_{momentum}_{epochs}"
     model_save_path = f"./model_weights/{model_name}.pth"
     model_losses_path = f"./model_weights/model_losses/{model_name}_losses.txt"
 
@@ -30,12 +30,20 @@ if __name__ == '__main__':
         path="xxx",
         batch_size=batch_size)
 
-    model_trained, losses = train(model=model, data_loader=train_dataloader, criterion=criterion, optimizer=optimizer,
-                                  epochs=epochs, device=device)
+    model_trained, test_losses, train_losses = train(model=model,
+                                                     train_loader=train_dataloader,
+                                                     test_loader = test_dataloader,
+                                                     criterion=criterion,
+                                                     optimizer=optimizer,
+                                                     epochs=epochs,
+                                                     device=device)
 
     # Save
     os.makedirs(name=os.path.dirname(model_losses_path), exist_ok=True)
     torch.save(obj=model_trained.state_dict(), f=model_save_path)
     with open(file=model_losses_path, mode="w") as f:
-        for loss in losses:
+        for loss in train_losses:
+            f.write(f"{loss}\n")
+        f.write("-\n")
+        for loss in test_losses:
             f.write(f"{loss}\n")

@@ -35,7 +35,7 @@ class ResNet34(nn.Module):
         # Linear Layer
         self.linear = nn.Linear(in_features=512, out_features=3)
         # Softmax
-        self.dropout = nn.Softmax(dim=1)
+        #self.dropout = nn.Softmax(dim=1)       Removed bc CrossEntropyLoss in TrainingLoop
 
     def forward(self, x):
         x = self.conv1(x)
@@ -66,6 +66,6 @@ class ResNet34(nn.Module):
         x = self.avgpool(x)
         x = torch.flatten(x, start_dim=1)
         # Linear
-        x = self.linear(x)
+        return self.linear(x)
         # Softmax
-        return self.dropout(x)
+        #return self.dropout(x)
