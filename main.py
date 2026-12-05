@@ -1,6 +1,7 @@
 from data_loader import data_loader
 from resnet34 import ResNet34
 from model_train import train
+from visualize import visualize_losses
 import torch.nn as nn
 import torch.optim as optim
 import torch
@@ -47,3 +48,6 @@ if __name__ == '__main__':
         f.write("-\n")
         for loss in test_losses:
             f.write(f"{loss}\n")
+
+    # Visualize Loses
+    visualize_losses(model_name=model_name)

@@ -1,0 +1,35 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+def visualize_losses(model_name: str) -> None:
+    # Read Loss-file
+    path = f"model_weights/model_losses/{model_name}_losses.txt"
+    train_losses = []
+    test_losses = []
+    with open(file=path, mode="r") as f:
+        train = True
+        lines = f.readlines()
+        for line in lines:
+            if line == "-\n":
+                train = False
+            else:
+                if train:
+                    train_losses.append(float(line))
+                else:
+                    test_losses.append(float(line))
+
+    # Visualize Losses
+    train_losses = np.array(train_losses)
+    test_losses = np.array(test_losses)
+    x_axis = np.arange(1, len(train_losses) + 1)
+    plt.title(f"Losses - {model_name}")
+    plt.plot(x_axis, train_losses, label="Train")
+    plt.plot(x_axis, test_losses, label="Test")
+    plt.xlabel("Epochs")
+    plt.ylabel("Loss")
+    plt.legend(loc="upper right")
+    plt.savefig(f"model_weights/model_losses/{model_name}_losses.png", dpi=150)
+
+if __name__ == "__main__":
+    model_name = "rn34_0.1_0.9"
+    visualize_losses(model_name=model_name)
