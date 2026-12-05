@@ -2,6 +2,7 @@ from data_loader import data_loader
 from resnet34 import ResNet34
 from model_train import train
 from visualize import visualize_losses
+from dotenv import find_dotenv, load_dotenv
 import torch.nn as nn
 import torch.optim as optim
 import torch
@@ -11,10 +12,14 @@ if __name__ == '__main__':
     model = ResNet34()
     momentum = .9
     learning_rate = .1
-    epochs = 5
+    epochs = 10
     model_name = f"rn34_{learning_rate}_{momentum}_{epochs}"
     model_save_path = f"./model_weights/{model_name}.pth"
     model_losses_path = f"./model_weights/model_losses/{model_name}_losses.txt"
+    # Env variables
+    env_path = find_dotenv()
+    load_dotenv(env_path)
+    DATA_PATH = os.getenv("DATA_PATH")
 
     if torch.backends.mps.is_available():
         device = torch.device("mps")
@@ -28,7 +33,7 @@ if __name__ == '__main__':
     batch_size = 32
 
     train_dataloader, test_dataloader, val_dataloader = data_loader(
-        path="xxx",
+        path=DATA_PATH,
         batch_size=batch_size)
 
     model_trained, test_losses, train_losses = train(model=model,
