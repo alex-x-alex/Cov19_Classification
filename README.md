@@ -1,6 +1,9 @@
 # Cov19_Classification
 Classifying chest CTs on Covid-19
 
+## Disclaimer
+This project is strictly for educational, research and portfolio purposes.
+
 ## Dataset
 I use the **CT Scans for COVID-19 Classification** dataset for training.
 The dataset is not included in this repository and must be downloaded seperately.
