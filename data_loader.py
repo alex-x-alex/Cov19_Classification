@@ -11,6 +11,7 @@ transform = transforms.Compose([
 
 def data_loader(path, batch_size=32, shuffle=True, train_split=.8):
     dataset = ImageFolder(root=path, transform=transform)
+    print(dataset.class_to_idx)
 
     train_size = int(len(dataset) * train_split)
     test_size = int((len(dataset) - train_size) / 2)
