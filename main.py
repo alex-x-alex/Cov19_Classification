@@ -12,14 +12,14 @@ if __name__ == '__main__':
     model = ResNet34()
     momentum = .9
     learning_rate = .1
-    epochs = 10
+    epochs = 50
     model_name = f"rn34_{learning_rate}_{momentum}_{epochs}"
     model_save_path = f"./model_weights/{model_name}.pth"
     model_losses_path = f"./model_weights/model_losses/{model_name}_losses.txt"
     # Env variables
     env_path = find_dotenv()
     load_dotenv(env_path)
-    DATA_PATH = os.getenv("DATA_PATH")
+    DATA_PATH = os.getenv("DATA_PATH_ORG")
 
     if torch.backends.mps.is_available():
         device = torch.device("mps")

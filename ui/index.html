@@ -4,25 +4,22 @@
     <meta charset="UTF-8">
     <title>Cov19-Classifier</title>
     <style>
-        .square{
-            height: 200px;
-            width: 200px;
+        #ct_img{
+            height: 300px;
+            width: 300px;
             border: 2px solid #0f0f0f;
             background-color: #f0f0f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            object-fit: contain;
+            display: block;
         }
     </style>
 </head>
 <body>
     <h1>Cov19 Classifier</h1>
-    <p>Enter a CT scan file</p>
-    <div class="square">Drag and drop an Image</div>
+    <img id="ct_img" src="" alt="CT-Scan"/>
+    <p>Enter a CT scan image</p>
     <input type="text" id="img_path" placeholder="Path to img">
-    <br>
     <button onclick="send_img()">Predict</button>
-    <button type="reset" onclick="reset_output()">Clear</button>
     <p>Prediction: <span id="pred"></span></p>
     <p>Certainty: <span id="cert"></span></p>
 
@@ -30,19 +27,13 @@
 
         async function send_img(){
             const img_path = document.getElementById("img_path").value
-
             const resp = await window.pywebview.api.process_img_path(img_path)
-
             update_output(resp)
         }
-        function update_output(output){
+        function update_output(output, img){
             document.getElementById("pred").textContent = output.pred;
             document.getElementById("cert").textContent = output.cert;
-        }
-
-        function reset_output(){
-            document.getElementById("pred").textContent = ""
-            document.getElementById("cert").textContent = ""
+            document.getElementById("ct_img").src = output.img_b64;
         }
     </script>
 </body>

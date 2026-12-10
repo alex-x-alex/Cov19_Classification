@@ -4,7 +4,7 @@ from PIL import Image
 from resnet34 import ResNet34
 classes = ["non-informative", "negative", "positive"]
 
-def predict(img_path: str, model_name: str = "rn34_0.1_0.9_5"):
+def predict(img_path: str, model_name: str = "rn34_0.1_0.9_50"):
     model_path = f"../model_weights/{model_name}.pth"
     model = ResNet34()
     model_state_dict = torch.load(model_path)
@@ -24,4 +24,4 @@ def predict(img_path: str, model_name: str = "rn34_0.1_0.9_5"):
     max_cert, max_cert_idx = torch.max(certs, dim=1)
 
     print(max_cert.item(), classes[max_cert_idx])
-    return classes[max_cert_idx], max_cert.item()
+    return classes[max_cert_idx], max_cert.item(), img_pil
