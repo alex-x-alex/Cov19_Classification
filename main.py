@@ -3,6 +3,7 @@ from resnet34 import ResNet34
 from model_train import train
 from visualize import visualize_losses
 from dotenv import find_dotenv, load_dotenv
+from split_data import create_split_data
 import torch.nn as nn
 import torch.optim as optim
 import torch
@@ -19,7 +20,10 @@ if __name__ == '__main__':
     # Env variables
     env_path = find_dotenv()
     load_dotenv(env_path)
-    DATA_PATH = os.getenv("DATA_PATH_ORG")
+    DATA_PATH_ORG = os.getenv("DATA_PATH_ORG")
+    DATA_PATH = os.getenv("DATA_PATH_SPLIT")
+
+    create_split_data(data_path_from=DATA_PATH_ORG, data_path_to=DATA_PATH, data_split={"train": .7, "test": .2, "val": .1})
 
     if torch.backends.mps.is_available():
         device = torch.device("mps")
@@ -32,13 +36,13 @@ if __name__ == '__main__':
     optimizer = optim.SGD(momentum=momentum, params=model.parameters(), lr=learning_rate)
     batch_size = 32
 
-    train_dataloader, test_dataloader, val_dataloader = data_loader(
+    train_dataloader, test_dataloader = data_loader(
         path=DATA_PATH,
         batch_size=batch_size)
 
-    model_trained, test_losses, train_losses = train(model=model,
+    model_trained, train_losses, test_losses = train(model=model,
                                                      train_loader=train_dataloader,
-                                                     test_loader = test_dataloader,
+                                                     test_loader=test_dataloader,
                                                      criterion=criterion,
                                                      optimizer=optimizer,
                                                      epochs=epochs,
