@@ -1,6 +1,6 @@
 import os
 import random
-from shutil import move, copy
+from shutil import copy
 from dotenv import find_dotenv, load_dotenv
 
 def mk_split_dir(base_path, split_name) -> None:
